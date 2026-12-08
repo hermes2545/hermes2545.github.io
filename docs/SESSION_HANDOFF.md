@@ -1,51 +1,43 @@
 # Library Session Handoff
 
-Updated: 2026-11-24T10:08:22+07:00
+Updated: 2026-12-08T11:20:33+07:00
 
 ## Published state
 
 - Project: The Knowledge Shelf at `https://hermes2545.github.io/`.
-- Published content commit: `2b52b1be7d2af7082566a92d4cdbd63138bcb4cc`.
-- Public `origin/main` and private `backup/main` matched that commit before this documentation follow-up.
-- GitHub Pages content run `45318278058` completed successfully.
-- The 46th and newest Reading entry is **คู่มือให้ AI Agent มองเห็นและตรวจจับวัตถุ**, shown on the shelf as **AI Agent Vision** under `Home Assistant`.
+- Public `origin/main` and private `backup/main` match `1bb7aa4080f63079f1cb0e695f74a7112577daa4`.
+- Production currently has 60 Audio Shelf items; the new item in this handoff has not been pushed because Audio publication requires explicit owner approval.
 
-## Published artifact
+## Prepared Audio Shelf addition
 
-- Stable URL: `AI-Agent-Vision-Interactive-Guide-TH.html`.
-- The project-owner supplied final HTML is preserved byte-for-byte:
-  - 394,544 bytes;
-  - SHA-256 `bcb48cd24a68b7e807fa9b09013805a691ac91a99e75a1f978f3ecf30e8187f1`;
-  - 23 interactive pages and 23 navigation entries.
-- The owner-supplied 1055×1491 RGB PNG cover was normalized only for the shelf:
-  - 600×900 RGB WebP with no EXIF/ICC metadata;
-  - aspect-preserving 600×848 containment and touching-edge pixel extension above/below;
-  - no cropping, stretching, visible-content rewrite, or redesign;
-  - SHA-256 `c876348db2c5c14883d59bc3b9c7b1bdd908247453639b80d7b976d46079a03f`.
-- The catalog continues using its single source of truth at `data/books.json`.
-- Because this artifact is HTML, title/cover open the HTML directly and the glass-circle download control downloads that same original HTML; the PDF Flip Viewer is not involved.
+- Title: **อธิบาย Bot, Agent, Sub-agent, Session, Context และ Memory**.
+- Video ID / owner URL: `kEXdr6s-ARo` / `https://youtu.be/kEXdr6s-ARo`.
+- Uploader confirmed by Noembed/oEmbed: `manny calavara`.
+- The user-supplied final MP4 is H.264 1920×1080 at 30 fps with AAC stereo 48 kHz, duration 388.866 seconds; the shelf displays 6:29.
+- The source master's filesystem timestamp `2026-12-08T10:46:10+07:00` is used as the shelf timestamp because no separate YouTube publication time was supplied.
+- The thumbnail was cached through the approved image proxy at `assets/audio-covers/kEXdr6s-ARo.jpg`: JPEG, 480×360, 20,791 bytes, no EXIF, SHA-256 `d51707f53de96e1009e7de8cc2bb75b70302f071648b1d92a3287fbb71a1ce9c`.
+- The new item is playlist position 1; all 60 existing records were retained and shifted to positions 2–61.
+- Prepared branch: `shelfkeeper/audio-kEXdr6s-ARo`.
+- Work was isolated from the dirty primary tree in the profile-local scratch workspace.
 
 ## Verification completed
 
-- TDD RED failed first because the catalog/artifacts were absent, then passed after implementation.
-- Full suite: 193 tests passed.
-- Generator drift checks passed: Reading 46, Audio 60, Apps 9, Gallery 8.
+- TDD RED failed first on missing count, first item, and metadata, then passed after implementation.
+- Full suite: 195 tests passed.
+- Generator drift checks passed: Reading 47, Audio 61, Apps 9, Gallery 8.
 - `git diff --check` passed.
-- The 25-file staged pre-share scan found no concrete home path, private profile/cache path, cache artifact ID, private key, GitHub/OpenAI token, signed URL, or staged `.hermes/` path.
-- Local and Production Chrome checks passed at desktop and 390px mobile:
-  - 46 Reading cards with **AI Agent Vision** first;
-  - exact direct-open and direct-download HTML target;
-  - 600×900 loaded shelf cover;
-  - Home Assistant category filter showed two matching books and restored all 46;
-  - guide page 0, 23-page navigation, search, theme, font enlargement, source download, mobile drawer, and mobile chapter selection worked;
+- Catalog verification confirmed 61 unique IDs/URLs and contiguous positions 1–61.
+- Real local Chrome desktop and 390px mobile checks confirmed:
+  - 61 cards with the new item first;
+  - exact title and `https://youtu.be/kEXdr6s-ARo` link;
+  - `_blank` plus `rel="noopener"`;
+  - 6:29 duration and 08/12/2026 date;
+  - loaded 480×360 local thumbnail;
+  - search returns exactly one matching card;
   - zero horizontal overflow;
-  - visual review found no clipping, overlap, crop, stretch, or layout defect.
-- Cache-busted Production SHA-256 matched Local for the shelf, guide HTML, cover, catalog, wiki index/log, and handoff.
-- Production served the guide as `text/html; charset=utf-8` with 394,544 bytes and the cover as `image/webp` with 112,102 bytes.
+  - no visible broken layout in desktop/mobile screenshots.
 
-## Close steps
+## Next authorized step
 
-- Commit and push this documentation follow-up to both remotes, wait for its Pages deployment, and verify Production documentation hashes.
-- Stop the local preview server and both QA Chrome processes.
-- Remove the isolated worktree and temporary branch.
-- The original project working tree remains dirty/behind with unrelated pre-existing work and must not be reset, cleaned, stashed, or merged as part of this task.
+- After the owner explicitly approves `push` or `publish`, run the final staged pre-share scan, commit the scoped files, push to both remotes, verify equal remote HEADs and the GitHub Pages deployment, then read back the live Audio Shelf and cover hashes/DOM.
+- Do not reset, clean, stash, merge, or overwrite the original working tree; it remains behind and contains unrelated pre-existing changes.
