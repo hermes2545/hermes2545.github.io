@@ -5,8 +5,10 @@ Updated: 2026-12-08T11:20:33+07:00
 ## Published state
 
 - Project: The Knowledge Shelf at `https://hermes2545.github.io/`.
-- Public `origin/main` and private `backup/main` match `1bb7aa4080f63079f1cb0e695f74a7112577daa4`.
-- Production currently has 60 Audio Shelf items; the new item in this handoff has not been pushed because Audio publication requires explicit owner approval.
+- Published content commit: `c5ce2ceda31ad52a14e665f945870083f6b2dd25`.
+- Public `origin/main` and private `backup/main` matched that commit after the approved Audio publication.
+- GitHub Pages run `47989565168` completed successfully.
+- Production has 61 Audio Shelf items with the new item first.
 
 ## Prepared Audio Shelf addition
 
@@ -37,7 +39,10 @@ Updated: 2026-12-08T11:20:33+07:00
   - zero horizontal overflow;
   - no visible broken layout in desktop/mobile screenshots.
 
-## Next authorized step
+## Publication verification
 
-- After the owner explicitly approves `push` or `publish`, run the final staged pre-share scan, commit the scoped files, push to both remotes, verify equal remote HEADs and the GitHub Pages deployment, then read back the live Audio Shelf and cover hashes/DOM.
+- The scoped commit was pushed by fast-forward to both remotes; no force push or history rewrite was used.
+- Cache-busted Production SHA-256 matched Local for `audio-library.html` and `assets/audio-covers/kEXdr6s-ARo.jpg`.
+- Live desktop and 390px mobile Chrome checks confirmed the exact title and `https://youtu.be/kEXdr6s-ARo` link in the first card, 61 total cards, one-result search, 480×360 loaded thumbnail, 6:29 duration, zero broken images, and zero horizontal overflow.
+- This documentation close-out is the only follow-up change after the content commit.
 - Do not reset, clean, stash, merge, or overwrite the original working tree; it remains behind and contains unrelated pre-existing changes.
