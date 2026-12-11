@@ -1,5 +1,16 @@
 [
   {
+    "id": "openbot-duplicati-gdrive-public-guide",
+    "title": "คู่มือสำรองและกู้คืน OpenBot ด้วย Duplicati + Google Drive",
+    "short_title": "สำรอง OpenBot ด้วย Duplicati",
+    "href": "OPENBOT-DUPLICATI-GDRIVE-PUBLIC-GUIDE.html",
+    "cover": "assets/covers/custom/openbot-duplicati-gdrive-public-guide.webp",
+    "category": "Disaster Recovery",
+    "summary": "คู่มือสาธารณะสำหรับสำรองและกู้คืนข้อมูล OpenBot ด้วย Duplicati และ Google Drive ครอบคลุม Linux, snapshot ชั่วคราว, การเข้ารหัส, retention, การทดสอบกู้คืน และข้อจำกัดเมื่อย้ายข้ามระบบปฏิบัติการ",
+    "accent": "#8C35C7",
+    "published_at": "2026-12-11T19:22:18+07:00"
+  },
+  {
     "id": "openbot-all-in-one-handbook",
     "title": "คู่มือการใช้งาน OpenBot ฉบับสมบูรณ์ (All-in-One Handbook)",
     "short_title": "OpenBot ฉบับสมบูรณ์",

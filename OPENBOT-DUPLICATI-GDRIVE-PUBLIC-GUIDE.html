@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="คู่มือสาธารณะสำหรับสำรองและกู้คืนข้อมูล OpenBot ด้วย Duplicati และ Google Drive พร้อมขั้นตอน Linux, ตารางตรวจสอบ และข้อจำกัดข้ามระบบปฏิบัติการ">
+  <title>คู่มือสำรองและกู้คืน OpenBot • Duplicati + Google Drive</title>
+  <style>
+    :root{--fs:16px;--bg:#f5f7fa;--panel:#fff;--panel2:#eef4f9;--ink:#162331;--muted:#536476;--line:#dce5ed;--accent:#126aa7;--accent2:#0c4f7b;--warn:#fff6e5;--warnink:#704515;--good:#e9f7ef;--goodink:#155b39;--code:#101b27;--codeink:#edf6ff;color-scheme:light}
+    html[data-theme="dark"]{--bg:#101721;--panel:#192432;--panel2:#223247;--ink:#edf3f8;--muted:#b7c7d5;--line:#34475a;--accent:#85ccff;--accent2:#b5e1ff;--warn:#3c301f;--warnink:#f9d28e;--good:#193b30;--goodink:#9de5bd;--code:#0b121b;--codeink:#e1efff;color-scheme:dark}
+    *{box-sizing:border-box}html{font-size:var(--fs);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}button,input{font:inherit}a{color:var(--accent2)}a:hover{text-decoration-thickness:2px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .shell{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px}.brand{display:flex;gap:11px;align-items:center;padding:7px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800}.brand strong{display:block;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:.75rem}.nav-label{text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:.68rem;font-weight:750;margin:19px 10px 5px}.nav a{display:flex;gap:9px;align-items:center;padding:8px 11px;margin:2px 0;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.87rem}.nav a:hover,.nav a[aria-current="page"]{background:var(--panel2);color:var(--accent2)}.nav a span{font-variant-numeric:tabular-nums;opacity:.65}.side-foot{font-size:.72rem;color:var(--muted);padding:16px 10px;margin-top:20px;border-top:1px solid var(--line)}
+    .main{min-width:0}.top{position:sticky;top:0;z-index:5;display:flex;gap:15px;align-items:center;justify-content:space-between;padding:15px clamp(20px,4vw,54px);background:var(--panel);border-bottom:1px solid var(--line)}.top-title{font-weight:750;line-height:1.2}.top-title small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tool{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:5px 10px;min-width:35px}.tool:hover{border-color:var(--accent)}.tool[disabled]{opacity:.45;cursor:not-allowed}.mobile-nav{display:none}
+    .reader{max-width:1100px;margin:auto;padding:clamp(22px,4vw,55px)}.chapter{display:none;animation:enter .15s ease}.chapter.active{display:block}@keyframes enter{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}.eyebrow{color:var(--accent2);font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.chapter h1{font-size:clamp(1.8rem,4vw,2.75rem);line-height:1.22;letter-spacing:-.025em;margin:9px 0 13px}.lead{font-size:1.08rem;color:var(--muted);max-width:75ch;margin:0 0 25px}.chapter h2{font-size:1.35rem;line-height:1.32;margin:32px 0 12px}.chapter h3{font-size:1.06rem;line-height:1.35;margin:24px 0 8px}.chapter p{max-width:85ch}.chapter li{margin:.42em 0}.chapter ol,.chapter ul{padding-left:1.4em}.chapter code:not(pre code){background:var(--panel2);padding:.1em .33em;border-radius:4px;overflow-wrap:anywhere}.card{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:19px 22px;margin:16px 0}.card h2,.card h3{margin-top:0}.note,.warn,.ok{border-radius:10px;padding:14px 17px;margin:17px 0}.note{background:var(--panel2);border-left:4px solid var(--accent)}.warn{background:var(--warn);color:var(--warnink);border-left:4px solid #d99736}.ok{background:var(--good);color:var(--goodink);border-left:4px solid #42a778}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid .card{margin:0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:15px 0}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:var(--panel2)}tr:last-child td{border-bottom:0}pre{background:var(--code);color:var(--codeink);border-radius:11px;padding:17px 18px;overflow:auto;font-size:.82rem;line-height:1.55;white-space:pre}pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.code-note{font-size:.8rem;color:var(--muted);margin:-7px 0 9px}.steps{counter-reset:st;list-style:none;padding:0!important}.steps>li{counter-increment:st;position:relative;padding:13px 15px 13px 52px;border-left:2px solid var(--line);margin:0}.steps>li:before{content:counter(st);position:absolute;left:11px;top:13px;background:var(--accent);color:#fff;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800}.steps>li:last-child{border-color:transparent}.pill{display:inline-block;border:1px solid var(--line);background:var(--panel2);padding:3px 10px;border-radius:30px;font-size:.8rem;font-weight:650}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.flow b{background:var(--panel2);border:1px solid var(--line);padding:9px 12px;border-radius:8px}.flow i{font-style:normal;color:var(--accent)}.prevnext{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}.prevnext a{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:8px}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:20;background:var(--panel);padding:10px}.subtle{color:var(--muted);font-size:.84rem}.checklist li{list-style:"□  ";padding-left:4px}.label{font-weight:750}.references li{overflow-wrap:anywhere}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.mobile-nav{display:block;max-width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:6px}.top{padding:12px 16px;flex-wrap:wrap}.reader{padding:24px 18px}.grid{grid-template-columns:1fr}}
+    @media print{.side,.top,.prevnext{display:none!important}.shell{display:block}.reader{max-width:none;padding:0}.chapter{display:block!important;break-before:page;animation:none}.chapter:first-child{break-before:auto}a{color:inherit}pre{white-space:pre-wrap;word-break:break-word}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">ข้ามไปเนื้อหา</a>
+<div class="shell">
+  <aside class="side" aria-label="สารบัญ">
+    <div class="brand"><span class="mark" aria-hidden="true">OB</span><div><strong>OpenBot Backup</strong><small>คู่มือสาธารณะ • ฉบับ 2026-12</small></div></div>
+    <nav class="nav" id="sidebar-nav">
+      <div class="nav-label">เริ่มต้น</div>
+      <a href="#overview"><span>01</span> ภาพรวมและเป้าหมาย</a>
+      <a href="#scope"><span>02</span> ขอบเขตข้อมูล</a>
+      <a href="#inventory"><span>03</span> สำรวจเครื่องก่อนทำ</a>
+      <a href="#requirements"><span>04</span> สิ่งที่ต้องเตรียม</a>
+      <div class="nav-label">ตั้งค่า</div>
+      <a href="#install"><span>05</span> ติดตั้ง Duplicati</a>
+      <a href="#stage"><span>06</span> สร้างข้อมูลพักชั่วคราว</a>
+      <a href="#drive"><span>07</span> ต่อ Google Drive</a>
+      <a href="#job"><span>08</span> สร้างงานสำรอง</a>
+      <a href="#schedule"><span>09</span> เวลาและ retention</a>
+      <a href="#security"><span>10</span> รหัสและสิทธิ์</a>
+      <div class="nav-label">ทดสอบและกู้คืน</div>
+      <a href="#verify"><span>11</span> ทดสอบแบ็กอัป</a>
+      <a href="#restore-linux"><span>12</span> กู้คืนบน Linux</a>
+      <a href="#restore-other"><span>13</span> ย้าย Windows / macOS</a>
+      <a href="#operations"><span>14</span> ดูแลและแก้ปัญหา</a>
+      <a href="#checklists"><span>15</span> รายการตรวจสอบ</a>
+      <a href="#sources"><span>16</span> ที่มาและอภิธานศัพท์</a>
+    </nav>
+    <p class="side-foot">ไฟล์ HTML เดียว • อ่านออฟไลน์ได้ • พิมพ์เป็น PDF ได้ • เนื้อหาทุกบทอยู่ในไฟล์เพื่อให้ AI อ่านได้</p>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="top-title">คู่มือสำรองและกู้คืน OpenBot<small>Duplicati → Google Drive • ตัวอย่างสมมุติทั้งหมด</small></div>
+      <select class="mobile-nav" id="mobile-nav" aria-label="เลือกบท"></select>
+      <div class="tools" aria-label="เครื่องมือการอ่าน">
+        <button class="tool" id="theme" type="button" aria-label="สลับโหมดมืดและสว่าง" title="สลับโหมดมืดและสว่าง">☾ โหมดมืด</button>
+        <button class="tool" id="font-minus" type="button" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button>
+        <button class="tool" id="font-plus" type="button" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="tool" id="font-reset" type="button" aria-label="คืนขนาดตัวอักษรปกติ" title="คืนขนาดตัวอักษรปกติ">100%</button>
+        <button class="tool" type="button" onclick="window.print()" title="พิมพ์หรือบันทึก PDF">พิมพ์</button>
+      </div>
+    </header>
+    <main class="reader" id="content">
+      <section class="chapter" id="overview" aria-labelledby="h-overview" data-title="ภาพรวมและเป้าหมาย">
+        <div class="eyebrow">บท 01 • แนวคิด</div><h1 id="h-overview">สำรอง OpenBot ให้กู้คืนได้จริง</h1>
+        <p class="lead">คู่มือนี้สอนทำสำเนาข้อมูล OpenBot บนเครื่อง Linux โดยใช้ Duplicati เข้ารหัสแล้วส่งไป Google Drive ทุกวัน พร้อมวิธีกู้เมื่อเครื่องเดิมเสียและแนวทางย้ายเครื่อง</p>
+        <div class="flow" aria-label="ลำดับข้อมูล"><b>OpenBot ที่กำลังทำงาน</b><i>→</i><b>ภาพถ่ายข้อมูลชั่วคราว</b><i>→</i><b>Duplicati เข้ารหัส</b><i>→</i><b>Google Drive</b><i>→</i><b>กู้คืนบนเครื่องใหม่</b></div>
+        <div class="warn"><strong>ความหมายของ “กู้คืนทั้งหมด”</strong> หมายถึงข้อมูล OpenBot ที่เลือกสำรองครบและทดสอบกู้ได้ ไม่ใช่อิมเมจระบบปฏิบัติการทั้งเครื่อง โปรแกรมภายนอก แพ็กเกจระบบ บริการบนเครื่องอื่น หรือสิทธิ์การเข้าใช้งานที่ต้องยืนยันใหม่</div>
+        <div class="grid"><div class="card"><h2>หลักที่ต้องจำ</h2><ul><li>Google Drive เก็บชุดไฟล์เข้ารหัส ไม่ใช่ไฟล์ OpenBot ที่เปิดได้ตรง ๆ</li><li>ต้องมีทั้งสิทธิ์เข้าถึง Drive และรหัสเข้ารหัส Duplicati</li><li>ไฟล์พักอยู่บนเครื่องเดิมชั่วคราวระหว่างงาน</li><li>ทดสอบกู้จาก Drive จริงก่อนเรียกว่าพร้อมใช้งาน</li></ul></div><div class="card"><h2>ตัวอย่างในคู่มือนี้</h2><ul><li>บัญชี Linux สมมุติ: <code>openbotuser</code></li><li>งาน Duplicati: <code>OpenBot full recovery</code></li><li>โฟลเดอร์ Drive: <code>OpenBot-DR-Example</code></li><li>รอบสำรอง: 01:00 ตามเขตเวลาที่กำหนด</li></ul><p class="subtle">เปลี่ยนทุกค่าให้ตรงกับเครื่องจริงก่อนใช้ คำสั่งที่ระบุว่า “ตัวอย่าง” ไม่ควรรันโดยไม่ตรวจ path</p></div></div>
+        <div class="note">แนวทางนี้ใช้ Duplicati เป็นตัวกำหนดเวลาและเก็บหลายเวอร์ชัน ไม่ต้องใช้ rclone และไม่ต้องสร้างคลังแบ็กอัปถาวรบน VPS</div>
+      </section>
+      <section class="chapter" id="scope" aria-labelledby="h-scope" data-title="ขอบเขตข้อมูล">
+        <div class="eyebrow">บท 02 • ขอบเขต</div><h1 id="h-scope">อะไรอยู่ในแบ็กอัป</h1><p class="lead">ระบุรายการจริงของเครื่องก่อนสร้างงาน เพราะตำแหน่งไฟล์ต่างกันตามวิธีติดตั้ง OpenBot</p>
+        <div class="tablewrap"><table><thead><tr><th>ส่วนข้อมูล</th><th>ตัวอย่างตำแหน่งบน Linux</th><th>วิธีตรวจ</th></tr></thead><tbody>
+          <tr><td>ฐานข้อมูล แชต บอต การตั้งค่า</td><td><code>~/.config/OpenBot</code> หรือ home ของ service user</td><td>ดูคู่มือติดตั้งและตรวจไฟล์ฐานข้อมูลจริง</td></tr>
+          <tr><td>พื้นที่ทำงาน สกิล ความจำ ไฟล์ Shared</td><td><code>~/OpenBot</code></td><td>เปิด bot และเทียบไฟล์ใน workspace</td></tr>
+          <tr><td>ข้อมูลเข้าสู่ระบบ / keyring ที่อยู่บนเครื่อง</td><td>keyring ของบัญชีที่รัน OpenBot</td><td>ตรวจวิธีติดตั้ง; บางแบบอยู่นอก home</td></tr>
+          <tr><td>ข้อมูลเบราว์เซอร์และเครื่องมือ AI ที่รันบนเครื่องเดียวกัน</td><td>โฟลเดอร์การตั้งค่าของบัญชีผู้ใช้</td><td>เลือกเฉพาะสิ่งที่ต้องการกู้และมีสิทธิ์อ่าน</td></tr>
+          <tr><td>การตั้งค่า Duplicati และสคริปต์ staging</td><td>โฟลเดอร์ config และสคริปต์ของผู้ใช้</td><td>เก็บเพื่อย้ายงานสำรองได้ง่ายขึ้น</td></tr>
+        </tbody></table></div>
+        <div class="warn"><strong>วิธีติดตั้งสำคัญ:</strong> OpenBot ที่ติดตั้งเป็น service บน Ubuntu อาจใช้ home <code>/var/lib/openbot</code> และ keyring ที่ <code>/srv/openbot-hosted</code> ตามคู่มือทางการ ส่วน Docker ใช้ persistent volume ต้องสำรอง volume นั้นแบบสอดคล้องกัน สูตรตัวอย่าง <code>~/.config/OpenBot</code> และ <code>~/OpenBot</code> ใช้กับการติดตั้งในบัญชีผู้ใช้ ไม่ควรคัดลอกไปใช้กับทุกเครื่อง</div>
+        <h2>สิ่งที่วิธีนี้ไม่ครอบคลุมโดยอัตโนมัติ</h2><ul><li>ตัวระบบ Ubuntu/Windows/macOS, แพ็กเกจ, ไดรเวอร์, ตัวติดตั้ง OpenBot, ไฟร์วอลล์ และ service ระดับระบบ</li><li>บัญชีผู้ใช้ Google, OpenBot หรือผู้ให้บริการ AI บนคลาวด์และข้อมูลบนเซิร์ฟเวอร์อื่น</li><li>อัตลักษณ์เครื่องใน Tailscale, OAuth ที่ถูกเพิกถอน, session ที่หมดอายุ และสิทธิ์จากผู้ให้บริการ</li><li>ไฟล์ที่อยู่บน mount, volume, symlink หรือ user อื่นที่ไม่ได้รวมในแหล่งข้อมูล</li></ul>
+        <div class="ok">ก่อนเริ่ม เขียน “แผนที่ข้อมูล” ของเครื่องจริง: วิธีติดตั้ง, ผู้ใช้ที่รัน, path ข้อมูล, path keyring, ฐานข้อมูลที่กำลังเปิด, ที่เก็บไฟล์แนบ, บริการภายนอก และวิธีกลับมาเชื่อมต่อ</div>
+      </section>
+      <section class="chapter" id="inventory" aria-labelledby="h-inventory" data-title="สำรวจเครื่องก่อนทำ">
+        <div class="eyebrow">บท 03 • สำรวจ</div><h1 id="h-inventory">หาตำแหน่งข้อมูลจริง</h1><p class="lead">อย่าตั้งแหล่งสำรองจากการเดา ตัวอย่างคำสั่งด้านล่างเป็นการอ่านอย่างเดียวบน Linux</p>
+        <pre><code>id
+printf 'HOME=%s\n' "$HOME"
+find "$HOME/.config/OpenBot" "$HOME/OpenBot" -maxdepth 3 -type f 2&gt;/dev/null | head -80
+find "$HOME" -maxdepth 4 -name '*.db' -o -name '*.sqlite' 2&gt;/dev/null | head -80
+systemctl --user list-units --type=service | grep -Ei 'openbot|duplicati' || true
+sudo systemctl list-units --type=service | grep -Ei 'openbot|duplicati' || true</code></pre>
+        <p class="code-note">ถ้าใช้ Docker ให้ตรวจ Compose file และ volume ด้วย <code>docker compose config</code> และ <code>docker volume ls</code> โดยไม่เผยแพร่ค่า secret จาก Compose</p>
+        <ol class="steps"><li><strong>ระบุวิธีติดตั้ง</strong> ว่า desktop user, native system service หรือ Docker</li><li><strong>ระบุผู้ใช้และสิทธิ์</strong> ว่ากระบวนการ OpenBot และ Duplicati อ่านไฟล์ใดได้บ้าง</li><li><strong>ระบุฐานข้อมูลสด</strong> SQLite ที่เปิดอยู่ต้องถ่าย snapshot ด้วย SQLite API หรือหยุดบริการชั่วคราวก่อนคัดลอก</li><li><strong>ระบุข้อมูลอื่น</strong> เช่น keyring, browser profile, plugin และ volume เพิ่มเติม</li><li><strong>จดรุ่น OpenBot</strong> เพื่อเลือกเวอร์ชันที่เข้ากันตอนกู้คืน</li></ol>
+        <div class="warn">ห้ามเผยแพร่รายการ path จริง, ชื่อเครื่อง, email, access token, AuthID หรือไฟล์ keyring ในคู่มือสาธารณะขององค์กร</div>
+      </section>
+      <section class="chapter" id="requirements" aria-labelledby="h-requirements" data-title="สิ่งที่ต้องเตรียม">
+        <div class="eyebrow">บท 04 • เตรียมพร้อม</div><h1 id="h-requirements">รายการก่อนติดตั้ง</h1>
+        <div class="grid"><div class="card"><h2>ฝั่งเครื่องต้นทาง</h2><ul><li>OpenBot ใช้งานได้ และรู้วิธีติดตั้งกับ path ข้อมูล</li><li>สิทธิ์อ่านข้อมูลครบ รวม keyring ที่จำเป็น</li><li>พื้นที่ว่างพอสำหรับ snapshot ชั่วคราวอย่างน้อยเท่าข้อมูลที่รวม</li><li>Python 3, <code>rsync</code>, Duplicati และอินเทอร์เน็ต</li><li>เวลาของระบบและ timezone ถูกต้อง</li></ul></div><div class="card"><h2>ฝั่ง Google</h2><ul><li>บัญชี Google ที่ตั้งใจใช้กับชุดสำรอง</li><li>พื้นที่ Drive เพียงพอสำหรับหลายเวอร์ชัน</li><li>โฟลเดอร์เฉพาะงานสำรอง 1 โฟลเดอร์ต่อ 1 งาน</li><li>วิธีเข้าบัญชีจากเครื่องใหม่เมื่อเครื่องเดิมเสีย</li><li>รหัสเข้ารหัสเก็บนอกเครื่องต้นทาง</li></ul></div></div>
+        <h2>เลือกต้นแบบ</h2><div class="tablewrap"><table><thead><tr><th>แบบติดตั้ง</th><th>แหล่งข้อมูลที่ต้องจับ</th><th>แนวทาง snapshot</th></tr></thead><tbody><tr><td>Linux desktop / user</td><td>home ของบัญชีผู้ใช้ รวม config, workspace, keyring</td><td>สคริปต์บท 06 หลังปรับ path ให้ตรง</td></tr><tr><td>Linux native service</td><td>home ของ service user และ keyring แยก</td><td>ใช้บริการ/สิทธิ์ที่อ่านครบ; หยุด OpenBot หากทำสำเนาแบบไฟล์</td></tr><tr><td>Docker</td><td>persistent volume และไฟล์ Compose ที่ไม่ใส่ secret</td><td>หยุด container หรือใช้ snapshot ของ volume ที่สอดคล้องกัน</td></tr></tbody></table></div>
+        <p>ตรวจพื้นที่ก่อนเริ่มด้วย <code>df -h</code> และประเมินขนาดด้วย <code>du -sh PATH</code> หลังแทน PATH จริง หลีกเลี่ยงการเก็บ snapshot ถาวรบนดิสก์เดียวกับบริการ</p>
+      </section>
+      <section class="chapter" id="install" aria-labelledby="h-install" data-title="ติดตั้ง Duplicati">
+        <div class="eyebrow">บท 05 • ติดตั้ง</div><h1 id="h-install">ติดตั้ง Duplicati ให้รันต่อเนื่อง</h1><p class="lead">ติดตั้งจากเว็บทางการตามสถาปัตยกรรมเครื่อง แล้วเลือกว่าให้รันในบัญชีผู้ใช้หรือเป็น service</p>
+        <ol class="steps"><li>ไปที่ <a href="https://duplicati.com/download" rel="noopener noreferrer">Duplicati Download</a> เลือกแพ็กเกจ Linux ที่ตรงกับ CPU และแจกจ่ายระบบ เช่น <code>.deb</code> สำหรับ Ubuntu</li><li>ตรวจไฟล์ดาวน์โหลดกับข้อมูลจากผู้เผยแพร่ แล้วติดตั้งตาม <a href="https://docs.duplicati.com/getting-started/installation" rel="noopener noreferrer">คู่มือติดตั้ง</a> หลีกเลี่ยงคำสั่งที่ดึงสคริปต์จากแหล่งไม่รู้จักมารันเป็น root</li><li>กำหนดให้ Duplicati อ่าน snapshot ชั่วคราวได้ ถ้ารันคนละบัญชีต้องจัดสิทธิ์ให้ถูกต้อง</li><li>เปิด Web UI ตั้งรหัสเข้าหน้าจอ และยืนยันว่าเปิดใหม่หลังรีบูตได้</li><li>จำกัด Web UI ให้อยู่ที่ localhost หรือ VPN ที่จัดการเอง อย่าเปิดพอร์ตสู่สาธารณะโดยไม่ป้องกัน</li></ol>
+        <div class="note">ตัวอย่างระบบที่ใช้ user service: เปิด service ของบัญชีผู้ใช้และตรวจสถานะด้วย <code>systemctl --user status SERVICE_NAME</code> ชื่อ service แตกต่างตามแพ็กเกจและวิธีติดตั้ง ให้ดูชื่อจริงด้วย <code>systemctl --user list-units</code></div>
+        <div class="warn">รหัสหน้า Duplicati Web UI ป้องกันการตั้งค่างาน เป็นคนละรหัสกับ passphrase ที่ใช้ถอดรหัสข้อมูลสำรอง อย่าสับสนสองตัวนี้</div>
+      </section>
+      <section class="chapter" id="stage" aria-labelledby="h-stage" data-title="สร้างข้อมูลพักชั่วคราว">
+        <div class="eyebrow">บท 06 • ความสอดคล้อง</div><h1 id="h-stage">เตรียม snapshot ชั่วคราว</h1><p class="lead">OpenBot ใช้ฐานข้อมูลที่อาจกำลังเขียนอยู่ การคัดลอกไฟล์ SQLite ตรง ๆ ระหว่างทำงานเสี่ยงได้ชุดข้อมูลไม่สอดคล้อง จึงเตรียม snapshot ก่อน Duplicati อ่าน</p>
+        <div class="card"><h2>หลักการสคริปต์ที่ใช้</h2><ol><li>ลบ snapshot เก่าที่ค้างอยู่ใน staging ของงานนี้</li><li>คัดลอกโฟลเดอร์ที่เลือกด้วย <code>rsync</code> โดยข้ามฐานข้อมูลสด ไฟล์ WAL/SHM แคชและไฟล์ชั่วคราว</li><li>ใช้ <code>sqlite3.Connection.backup()</code> ทำสำเนาฐานข้อมูลที่กำลังใช้อยู่</li><li>ตรวจ <code>PRAGMA quick_check</code> กับสำเนาแต่ละไฟล์</li><li>เขียน manifest บอกเวลา แหล่งข้อมูล และรายการฐานข้อมูล</li><li>ให้ Duplicati อ่าน staging แล้วลบ staging หลังงานเสร็จ แม้งานอัปโหลดจะล้มเหลว</li></ol></div>
+        <h2>ตัวอย่างสคริปต์สำหรับ Linux user install</h2><p>บันทึกเป็น <code>~/bin/openbot-dr-stage.py</code> แล้วกำหนดสิทธิ์ <code>chmod 700 ~/bin/openbot-dr-stage.py</code> <strong>ต้องแก้รายการ SOURCES และ DATABASES ให้ตรงกับเครื่องจริง</strong> ตัวอย่างนี้ไม่ครอบคลุม service install หรือ Docker โดยอัตโนมัติ</p>
+        <pre><code>#!/usr/bin/env python3
+"""Example: temporary OpenBot snapshot for Duplicati (Linux user install)."""
+import argparse, json, os, shutil, sqlite3, subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+HOME = Path.home()
+STAGING = HOME / ".cache" / "openbot-dr" / "staging"
+SOURCES = [Path(".config/OpenBot"), Path("OpenBot"),
+           Path("bin/openbot-dr-stage.py")]
+DATABASES = [Path(".config/OpenBot/openbot.db")]
+# Add other SQLite databases after discovering their real locations.
+# Include keyring and Duplicati config only after reviewing permissions.
+
+def clean():
+    if STAGING.exists():
+        shutil.rmtree(STAGING)
+    STAGING.mkdir(parents=True, mode=0o700)
+
+def prepare():
+    clean()
+    out = STAGING / "home"
+    out.mkdir(mode=0o700)
+    copied = []
+    for rel in SOURCES:
+        src = HOME / rel
+        if not src.exists():
+            raise FileNotFoundError(src)
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.is_dir():
+            dst.mkdir(exist_ok=True)
+            subprocess.run([
+                "rsync", "-a", "--delete",
+                "--exclude=*.db", "--exclude=*.db-wal", "--exclude=*.db-shm",
+                "--exclude=Cache/", "--exclude=Code Cache/",
+                "--exclude=GPUCache/", "--exclude=logs/",
+                "--exclude=__pycache__/", "--exclude=node_modules/",
+                f"{src}/", f"{dst}/"
+            ], check=True)
+        else:
+            shutil.copy2(src, dst)
+        copied.append(str(rel))
+    for rel in DATABASES:
+        src = HOME / rel
+        if not src.is_file():
+            raise FileNotFoundError(src)
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(f"file:{src}?mode=ro", uri=True, timeout=30) as db:
+            with sqlite3.connect(dst) as snapshot:
+                db.backup(snapshot, pages=1000, sleep=0.1)
+                if snapshot.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+                    raise RuntimeError(f"SQLite verification failed: {rel}")
+    manifest = {"created_utc": datetime.now(timezone.utc).isoformat(),
+                "source_user": HOME.name, "sources": copied,
+                "sqlite_snapshots": [str(x) for x in DATABASES]}
+    (STAGING / "RESTORE-MANIFEST.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("operation", choices=("prepare", "cleanup"))
+    op = parser.parse_args().operation
+    if os.environ.get("DUPLICATI__OPERATIONNAME", "Backup") != "Backup":
+        return
+    if op == "cleanup":
+        clean()
+        print("LOG:INFO Temporary snapshot removed")
+    else:
+        try:
+            prepare()
+        except Exception:
+            clean()
+            raise
+        print("LOG:INFO Snapshot prepared")
+
+if __name__ == "__main__":
+    main()</code></pre>
+        <div class="warn"><strong>ข้อควรแก้ก่อนใช้จริง:</strong> <code>--exclude=*.db</code> จะข้ามฐานข้อมูลอื่นด้วย จึงต้องเพิ่มฐานข้อมูลทุกไฟล์ที่ต้องกู้ใน <code>DATABASES</code> หากมีฐานข้อมูลชนิดอื่นหรือ symlink ต้องออกแบบ snapshot เฉพาะเพิ่ม หาก service ใช้ keyring นอก home ต้องรวม keyring ตามคู่มือ OpenBot และจัดสิทธิ์อย่างระมัดระวัง</div>
+        <h2>ตำแหน่งและวงจรชีวิต</h2><ul><li>สคริปต์อยู่บนเครื่องต้นทางอย่างถาวรเพื่อรันในรอบถัดไป จึงควรใส่สคริปต์ลงในแหล่งสำรองด้วย</li><li>ข้อมูลพักอยู่ <code>~/.cache/openbot-dr/staging</code> เฉพาะระหว่างรอบงาน ถ้างานถูกฆ่ากะทันหันอาจค้าง ต้องตรวจและลบอย่างปลอดภัย</li><li>ห้ามตั้ง staging ให้เป็นโฟลเดอร์ย่อยของแหล่งข้อมูลต้นฉบับ มิฉะนั้นเสี่ยงคัดลอกวน</li><li>พื้นที่ว่างบนเครื่องต้องมากพอเท่าข้อมูลที่ stage แม้จะไม่เก็บไว้ถาวร</li></ul>
+        <div class="note">ถ้าต้องการหลีกเลี่ยง snapshot ชั่วคราวที่กินพื้นที่มาก ใช้ filesystem snapshot หรือหยุด OpenBot ชั่วคราวแล้วสำรองไฟล์โดยตรง แต่ต้องออกแบบและทดสอบให้เหมาะกับระบบนั้น</div>
+      </section>
+      <section class="chapter" id="drive" aria-labelledby="h-drive" data-title="ต่อ Google Drive">
+        <div class="eyebrow">บท 07 • ปลายทาง</div><h1 id="h-drive">ให้ Duplicati เขียนไป Google Drive</h1>
+        <ol class="steps"><li>สร้างโฟลเดอร์ใหม่ในบัญชี Google ที่เลือก เช่น <code>OpenBot-DR-Example</code> ใช้แยกงานสำรอง 1 งานต่อ 1 โฟลเดอร์</li><li>ใน Duplicati ขั้น <strong>Storage destination</strong> เลือก <strong>Google Drive</strong> และใส่ชื่อโฟลเดอร์ปลายทาง</li><li>กดลิงก์ <strong>AuthID</strong> เพื่อเข้า Google เลือกบัญชีที่ถูกต้องและอนุญาต Duplicati</li><li>กลับมา Duplicati ตรวจว่า AuthID ถูกเติมแล้ว กด <strong>Test destination</strong> ให้ผ่าน</li><li>เปิด Drive ตรวจว่าชื่อโฟลเดอร์ถูกต้อง ก่อนเริ่มงานครั้งแรก</li></ol>
+        <div class="warn"><strong>OAuth/AuthID เป็นสิทธิ์เข้าถึง Drive:</strong> ปฏิบัติต่อ AuthID เหมือน secret ไม่ใส่ในเอกสารสาธารณะ คำสั่ง shell ประวัติ terminal หรือภาพหน้าจอที่เผยแพร่</div>
+        <p>Duplicati รองรับ Google Drive แบบสิทธิ์จำกัดเฉพาะไฟล์ที่แอปสร้าง ซึ่งปลอดภัยกว่าในหลายกรณี แต่เอกสาร Duplicati ระบุข้อจำกัดเมื่อสิทธิ์ของไฟล์หลุดจากแอป ต้องทดสอบกู้คืนจากเครื่องใหม่จริง ดู <a href="https://docs.duplicati.com/backup-destinations/file-synchronization-providers/googledrive-destination" rel="noopener noreferrer">เอกสารปลายทาง Google Drive</a></p>
+        <div class="note">ไฟล์ <code>.dlist</code>, <code>.dindex</code>, <code>.dblock</code> ที่เห็นใน Drive เป็นส่วนของชุดแบ็กอัป อย่าเปลี่ยนชื่อ ย้ายแยก หรือลบด้วยมือ เพราะอาจทำให้เวอร์ชันกู้คืนไม่ได้</div>
+      </section>
+      <section class="chapter" id="job" aria-labelledby="h-job" data-title="สร้างงานสำรอง">
+        <div class="eyebrow">บท 08 • ตั้งค่างาน</div><h1 id="h-job">สร้างงานสำรองใน Duplicati</h1><p class="lead">หน้าจอ Add backup แบ่งเป็น 5 ช่วง: Basic, Destination, Source, Schedule และ Retention</p>
+        <ol class="steps"><li><strong>Basic:</strong> ตั้งชื่องาน เช่น <code>OpenBot full recovery</code> เปิดการเข้ารหัสที่ Duplicati รองรับ และสร้าง passphrase ยาวแบบสุ่ม เก็บนอกเครื่องทันที</li><li><strong>Destination:</strong> เลือก Google Drive และ AuthID ตามบท 07 ทดสอบปลายทาง</li><li><strong>Source:</strong> เลือกเฉพาะ <code>~/.cache/openbot-dr/staging</code> หากใช้สคริปต์บท 06 อย่าเลือก home ทั้งก้อนซ้อนทับ staging</li><li><strong>Schedule:</strong> เลือกทุกวันหลังเที่ยงคืนตาม timezone ที่ใช้งานจริง</li><li><strong>Retention:</strong> กำหนดนโยบายตามบท 09 และบันทึกงาน</li></ol>
+        <h2>Advanced options สำหรับ staging</h2><div class="tablewrap"><table><thead><tr><th>ตัวเลือก</th><th>ค่าตัวอย่าง</th><th>เหตุผล</th></tr></thead><tbody><tr><td><code>run-script-before-required</code></td><td><code>/home/openbotuser/bin/openbot-dr-stage.py prepare</code></td><td>หยุดงานหากเตรียม snapshot ไม่สำเร็จ</td></tr><tr><td><code>run-script-after</code></td><td><code>/home/openbotuser/bin/openbot-dr-stage.py cleanup</code></td><td>ลบ staging หลังงาน</td></tr><tr><td><code>run-script-timeout</code></td><td><code>30m</code> (ปรับตามขนาดจริง)</td><td>ให้เวลา snapshot เพียงพอ</td></tr><tr><td><code>run-script-with-arguments</code></td><td><code>true</code></td><td>แยกคำสั่งและอาร์กิวเมนต์ของตัวอย่างนี้</td></tr></tbody></table></div>
+        <div class="warn">ตรวจรูปแบบ path และ argument กับ Duplicati รุ่นที่ใช้ก่อนบันทึก ถ้าตั้ง <code>run-script-after</code> ไม่ทำงานหรือกระบวนการถูก kill ค้าง จะมีข้อมูล staging ค้างอยู่ ให้ติดตามสถานะและลบหลังตรวจว่าไม่มีงานกำลังอ่านอยู่</div>
+        <p>ใน <a href="https://docs.duplicati.com/automation-and-integration/scripts" rel="noopener noreferrer">เอกสารสคริปต์ของ Duplicati</a> ตัวเลือก <code>run-script-before-required</code> ใช้ป้องกันแบ็กอัปที่ snapshot ไม่พร้อม ส่วน <code>run-script-after</code> เรียกหลังปฏิบัติการ</p>
+      </section>
+      <section class="chapter" id="schedule" aria-labelledby="h-schedule" data-title="เวลาและ retention">
+        <div class="eyebrow">บท 09 • รอบเวลา</div><h1 id="h-schedule">ตั้งเวลาและจำนวนเวอร์ชัน</h1>
+        <p class="lead">ตัวอย่าง: สำรองทุกวัน 01:00 น. ตามเขตเวลาขององค์กร และเก็บรายวัน 7 วัน รายสัปดาห์ 4 สัปดาห์ รายเดือน 6 เดือน</p>
+        <div class="card"><h2>ตัวอย่าง retention policy</h2><pre><code>7D:1D,4W:1W,6M:1M</code></pre><p>อ่านว่าในช่วง 7 วันล่าสุดเก็บอย่างน้อยวันละชุด, ช่วง 4 สัปดาห์เก็บราวสัปดาห์ละชุด, ช่วง 6 เดือนเก็บราวเดือนละชุด จำนวนจริงอาจขึ้นกับเวลาที่งานสำเร็จและวิธี Duplicati จัด bucket</p></div>
+        <ol class="steps"><li>ตรวจ timezone ของระบบด้วย <code>timedatectl</code> และดู timezone ที่ Web UI แสดง</li><li>ตั้ง Daily 01:00 ตามเวลาที่ต้องการ ไม่สับสน UTC กับเวลาท้องถิ่น ตัวอย่างไทย UTC+7: 01:00 เท่ากับ 18:00 UTC ของวันก่อน</li><li>กำหนด retention policy ในหน้าสุดท้ายของงาน หลีกเลี่ยงการตั้งหลายกฎทับกัน</li><li>ให้ Duplicati เปิดทำงานตลอดและเริ่มหลังรีบูตได้ ทดสอบรีสตาร์ตหนึ่งครั้ง</li><li>ตรวจเวลางานครั้งถัดไปและขนาดพื้นที่ Drive หลังรอบแรก</li></ol>
+        <div class="warn">Retention ไม่ใช่การรับประกันว่ามีเวอร์ชันครบตามจำนวน หากงานล้มเหลวหลายวัน จะไม่มี snapshot ใหม่ Duplicati จะไม่ลบเวอร์ชันสุดท้ายตามเอกสาร แต่ข้อมูลอาจเก่าได้</div>
+        <p>นโยบายเก็บย้อนหลังลดพื้นที่ใช้ แต่ไม่ได้ป้องกันการลบหรือเข้าถึง Drive โดยผู้มีสิทธิ์ ถ้าต้องการความทนทานระดับสูงให้มีสำเนาอีกปลายทางที่แยกสิทธิ์และทดสอบกู้เป็นระยะ</p>
+      </section>
+      <section class="chapter" id="security" aria-labelledby="h-security" data-title="รหัสและสิทธิ์">
+        <div class="eyebrow">บท 10 • ความปลอดภัย</div><h1 id="h-security">กุญแจสามชั้นที่ต้องดูแล</h1>
+        <div class="tablewrap"><table><thead><tr><th>สิ่งที่ต้องมี</th><th>ใช้ทำอะไร</th><th>เก็บที่ไหน</th></tr></thead><tbody><tr><td>บัญชี Google + วิธีผ่าน MFA</td><td>เข้าถึงชุดไฟล์แบ็กอัป</td><td>บัญชีเจ้าของข้อมูล พร้อมวิธีกู้บัญชี</td></tr><tr><td>Duplicati encryption passphrase</td><td>ถอดรหัสไฟล์สำรอง</td><td>password manager / offline ที่เข้าถึงได้แม้เครื่องเดิมเสีย</td></tr><tr><td>Web UI password</td><td>จัดการงานบนเครื่องเดิม</td><td>password manager; ไม่ใช่กุญแจถอดไฟล์</td></tr></tbody></table></div>
+        <div class="warn">ถ้า Drive เข้าถึงได้แต่ passphrase หาย จะกู้ไม่ได้ ถ้ามี passphrase แต่เข้า Drive ไม่ได้ ก็ยังดึงข้อมูลไม่ได้ อย่าเก็บ passphrase ไว้เฉพาะ OpenBot บนเครื่องที่กำลังสำรอง</div>
+        <ul><li>ปิด public sharing ของโฟลเดอร์แบ็กอัป และตรวจผู้ที่มีสิทธิ์เป็นระยะ</li><li>เข้ารหัสก่อนส่งขึ้น Drive แม้ Drive มีความปลอดภัยของตัวเอง</li><li>จำกัดสิทธิ์สคริปต์และ staging เช่น <code>chmod 700</code> ให้ user อื่นบนเครื่องอ่านไม่ได้</li><li>ระวัง backup config, keyring และ browser profile เพราะอาจมี secret แม้อยู่ในชุดแบ็กอัปที่เข้ารหัสแล้ว</li><li>อย่าใส่ passphrase ในสคริปต์ บันทึกหน้าจอ เอกสาร หรือคำสั่งที่ถูกเก็บใน shell history</li><li>หากเปลี่ยนบัญชี Drive หรือเพิกถอน OAuth ให้ทดสอบปลายทางและทดสอบกู้คืนใหม่</li></ul>
+      </section>
+      <section class="chapter" id="verify" aria-labelledby="h-verify" data-title="ทดสอบแบ็กอัป">
+        <div class="eyebrow">บท 11 • พิสูจน์ผล</div><h1 id="h-verify">แบ็กอัปสำเร็จ ต้องกู้คืนได้</h1>
+        <ol class="steps"><li>กด <strong>Run now / Start</strong> งานแรก และรอจน Duplicati รายงานสำเร็จจริง</li><li>อ่านผลว่า snapshot ก่อนงานสำเร็จ, จำนวนไฟล์ไม่น้อยผิดปกติ, Google Drive upload สำเร็จ และไม่มี error</li><li>เปิด Google Drive ตรวจว่ามีไฟล์ชุดสำรองใหม่ แต่ห้ามแก้ไฟล์นั้น</li><li>ตรวจว่า staging ถูกล้างแล้ว และพื้นที่ดิสก์กลับมาปกติ</li><li>ใน Duplicati เลือก <strong>Restore</strong> ไปยังโฟลเดอร์ทดสอบที่ว่าง กู้ <code>RESTORE-MANIFEST.json</code> และฐานข้อมูลตัวอย่าง 1 ไฟล์</li><li>ตรวจ JSON เปิดได้ และตรวจฐานข้อมูลสำเนาด้วย <code>PRAGMA quick_check</code> โดยไม่ทับข้อมูลจริง</li><li>ทำการทดลองกู้จากเครื่องใหม่หรือ profile ใหม่โดยใช้ <strong>Direct restore from backup files</strong> เพื่อพิสูจน์ว่าไม่พึ่งฐานข้อมูล Duplicati บนเครื่องเดิม</li><li>บันทึกวันทดสอบ ผล เวลาใช้ และสิ่งที่ต้องปรับคู่มือ</li></ol>
+        <pre><code>python3 - &lt;&lt;'PY'
+import sqlite3
+db = '/path/to/restored/openbot.db'  # เปลี่ยนเป็นไฟล์ที่กู้ลงโฟลเดอร์ทดสอบ
+with sqlite3.connect(f'file:{db}?mode=ro', uri=True) as conn:
+    print(conn.execute('PRAGMA quick_check').fetchone()[0])
+PY</code></pre>
+        <div class="note">กำหนดรอบทดสอบกู้คืน เช่น ทุกเดือนสำหรับไฟล์ตัวอย่าง และทุกไตรมาสสำหรับเครื่องทดสอบทั้งชุด หากโครงสร้าง OpenBot เปลี่ยน ให้ทบทวนรายการแหล่งข้อมูลทันที</div>
+      </section>
+      <section class="chapter" id="restore-linux" aria-labelledby="h-restore-linux" data-title="กู้คืนบน Linux">
+        <div class="eyebrow">บท 12 • Disaster recovery</div><h1 id="h-restore-linux">กู้คืนเมื่อเครื่อง Linux เดิมเสีย</h1><p class="lead">เริ่มจากเครื่องใหม่ที่สะอาด มีสิทธิ์เข้า Google Drive และ passphrase ที่เก็บนอกเครื่องเดิม</p>
+        <ol class="steps"><li><strong>เตรียมเครื่อง:</strong> ติดตั้ง Linux, OpenBot เวอร์ชันที่เข้ากับแบ็กอัป, Duplicati และเครื่องมือที่จำเป็น อย่าเปิด OpenBot ใช้งานจริงจนกว่าจะวางข้อมูลเสร็จ</li><li><strong>เปิด Duplicati → Restore → Direct restore from backup files:</strong> เลือก Google Drive, ล็อกอินบัญชีที่ถือแบ็กอัป, ระบุโฟลเดอร์ และ passphrase เดิม</li><li><strong>เลือกเวอร์ชัน:</strong> เลือกวันที่ที่งานสำเร็จและอยู่ก่อนเหตุเสียหายที่ต้องการย้อนกลับ</li><li><strong>กู้ลงโฟลเดอร์ว่าง:</strong> เช่น <code>~/restore-openbot-test</code> ไม่กู้ทับ home หรือฐานข้อมูลสดในรอบแรก</li><li><strong>ตรวจโครงสร้าง:</strong> อ่าน <code>RESTORE-MANIFEST.json</code>, รายการไฟล์, ขนาดข้อมูล, ฐานข้อมูล และ keyring ที่จำเป็น</li><li><strong>หยุด OpenBot:</strong> ให้แน่ใจว่ากระบวนการไม่เขียนฐานข้อมูล แล้วคัดลอกไฟล์จาก <code>home/</code> ไป home ของผู้ใช้ปลายทางตามแผนที่ข้อมูล</li><li><strong>แก้ path และเจ้าของ:</strong> ถ้าชื่อ user หรือโฟลเดอร์ต่าง ให้แก้ค่าบริการ, absolute path และ owner อย่างระมัดระวัง อย่าใช้ <code>chown -R</code> กับทั้งระบบ</li><li><strong>เปิด OpenBot:</strong> ตรวจบอต ความจำ สกิล แชต ไฟล์แนบ browser state และบริการที่เชื่อม</li><li><strong>ยืนยันสิทธิ์ใหม่:</strong> ล็อกอิน provider / OAuth / Tailscale ที่หมดอายุหรือผูกกับเครื่องเดิม แล้วทดสอบงานที่จำเป็น</li><li><strong>ตั้ง Duplicati ใหม่:</strong> ตรวจชื่อปลายทางและ retention ก่อนให้สำรองต่อ อย่าให้เครื่องเก่าและใหม่เขียนโฟลเดอร์ Drive เดียวกันพร้อมกัน</li><li><strong>จัดการข้อมูลชั่วคราว:</strong> หลังพิสูจน์ว่ากู้สำเร็จ ลบโฟลเดอร์ restore ที่มี secret และบันทึกผล</li></ol>
+        <div class="warn">ถ้าใช้ native service ตามคู่มือ OpenBot ทางการ ให้กู้ home ของ service user คู่กับ keyring ที่ถูกต้อง และปฏิบัติตามคำแนะนำของ OpenBot สำหรับ root-only keyring ก่อนนำชุดข้อมูลจากเครื่องอื่นมาทับ อย่าแก้ keyring โดยเดา</div>
+        <p>ถ้า Duplicati config ในแบ็กอัปเสียหายหรือหาไม่เจอ ยังสามารถใช้ Direct restore ได้ด้วยไฟล์ปลายทางและ passphrase ตาม <a href="https://docs.duplicati.com/getting-started/restoring-files" rel="noopener noreferrer">คู่มือ Restore</a></p>
+      </section>
+      <section class="chapter" id="restore-other" aria-labelledby="h-restore-other" data-title="ย้าย Windows / macOS">
+        <div class="eyebrow">บท 13 • ข้ามระบบ</div><h1 id="h-restore-other">ย้ายไป Windows หรือ macOS</h1>
+        <p class="lead">Duplicati บน Windows/macOS อ่านไฟล์เข้ารหัสชุดเดียวกันได้ แต่ OpenBot มี path, keyring, service และสิทธิ์ต่างจาก Linux จึงเป็นงานย้ายข้อมูล ไม่ใช่กด Restore ครั้งเดียวแล้วเหมือนเดิมทุกจุด</p>
+        <div class="tablewrap"><table><thead><tr><th>ส่วน</th><th>Linux → Linux</th><th>Linux → Windows/macOS</th></tr></thead><tbody><tr><td>ถอดชุด Duplicati</td><td>ใช้ Direct restore</td><td>ใช้ Direct restore</td></tr><tr><td>ตำแหน่ง OpenBot</td><td>มักย้ายตาม home/service user</td><td>ต้องหา path ของ OpenBot รุ่นและ OS ปลายทาง</td></tr><tr><td>keyring / credential</td><td>ต้องย้ายเป็นชุดและตรวจสิทธิ์</td><td>มักต้องยืนยันบัญชีและ provider ใหม่</td></tr><tr><td>service / browser / tools</td><td>ติดตั้งใหม่หรือแก้ path</td><td>ติดตั้งใหม่ตาม OS; ทดสอบทีละส่วน</td></tr></tbody></table></div>
+        <ol class="steps"><li>ติดตั้ง OpenBot และ Duplicati สำหรับ OS ปลายทางก่อน</li><li>กู้ชุดสำรองลงโฟลเดอร์แยก ไม่ทับโปรไฟล์ OpenBot ที่กำลังทำงาน</li><li>เปิดเอกสาร OpenBot สำหรับ OS ปลายทาง หา data directory ที่ถูกต้อง</li><li>นำเข้าข้อมูลผ่านเครื่องมือ Transfer/Import ของ OpenBot เมื่อรองรับและเหมาะสม แล้วตรวจประวัติแชตกับไฟล์แนบ</li><li>ถ้าต้องย้ายฐานข้อมูลดิบ ให้ตรวจ schema, keyring, path และ compatibility ก่อนทำบนสำเนาเท่านั้น</li><li>เข้าสู่ระบบและอนุญาตบริการต่าง ๆ ใหม่ ทดสอบทุกบอตและเครื่องมือ</li></ol>
+        <div class="warn">คู่มือนี้ไม่รับรองการกู้แบบ byte-for-byte ข้าม OS การคืนค่า Linux desktop profile ลง Windows/macOS โดยตรงยังต้องทดสอบตาม OpenBot รุ่นที่ใช้งานจริง หากต้องการลดความเสี่ยง ย้ายไป Linux ก่อนแล้วใช้ Transfer ของ OpenBot สำหรับการย้ายเฉพาะบอต</div>
+      </section>
+      <section class="chapter" id="operations" aria-labelledby="h-operations" data-title="ดูแลและแก้ปัญหา">
+        <div class="eyebrow">บท 14 • ปฏิบัติการ</div><h1 id="h-operations">ตรวจทุกวันและแก้ปัญหาอย่างเป็นระบบ</h1>
+        <div class="tablewrap"><table><thead><tr><th>อาการ</th><th>ตรวจอะไร</th><th>การแก้เบื้องต้น</th></tr></thead><tbody>
+          <tr><td>งานไม่รันตามเวลา</td><td>service Duplicati, timezone, next run</td><td>เปิด service และแก้ timezone; ทดสอบ Run now</td></tr>
+          <tr><td>before script ล้มเหลว</td><td>path, สิทธิ์, พื้นที่, SQLite locked, timeout</td><td>ตรวจ log และรันสคริปต์กับ user เดียวกับ Duplicati</td></tr>
+          <tr><td>Google Drive authentication error</td><td>บัญชี, AuthID, การเพิกถอนสิทธิ์</td><td>ยืนยันบัญชีใหม่และ Test destination; อย่าสร้างโฟลเดอร์ทับโดยเดา</td></tr>
+          <tr><td>Drive เต็ม</td><td>พื้นที่ Drive, retention, การ compact</td><td>ตรวจ job result และปรับนโยบายอย่างมีแผน</td></tr>
+          <tr><td>staging ค้าง</td><td>มี backup process ทำงานหรือไม่</td><td>รอจบ; ถ้าไม่มีงานแล้วจึงใช้ cleanup</td></tr>
+          <tr><td>กู้ไม่ได้แม้มีไฟล์</td><td>passphrase, โฟลเดอร์ครบ, AuthID</td><td>ใช้ Direct restore บนเครื่องทดสอบ; ตรวจ error โดยไม่ลบไฟล์</td></tr>
+          <tr><td>OpenBot เปิดแต่ข้อมูลไม่ครบ</td><td>manifest, keyring, path, รุ่น OpenBot</td><td>หยุด OpenBot และเทียบกับชุดที่กู้ลงโฟลเดอร์ว่าง</td></tr>
+        </tbody></table></div>
+        <h2>รอบดูแลที่แนะนำ</h2><ul><li><strong>ทุกวัน:</strong> ดูสถานะงานล่าสุดและอายุของ snapshot</li><li><strong>ทุกสัปดาห์:</strong> ดูพื้นที่ Drive, staging ค้าง, warning ใน log</li><li><strong>ทุกเดือน:</strong> กู้ไฟล์ตัวอย่างจาก Drive และเช็กฐานข้อมูล</li><li><strong>หลังอัปเดต OpenBot/Duplicati:</strong> ทดสอบ snapshot และการกู้ใหม่</li><li><strong>ทุกไตรมาส:</strong> ซ้อมกู้ทั้งชุดบนเครื่องแยก พร้อมจับเวลาจริง</li></ul>
+        <div class="note">เมื่อพบข้อผิดพลาด อย่าลบไฟล์ <code>.dblock/.dindex/.dlist</code> ใน Drive ด้วยมือ หยุดการแก้ที่อาจทำให้กู้ยากขึ้น เก็บ log ที่ตัด secret ออกแล้วและทดสอบจากสำเนา</div>
+      </section>
+      <section class="chapter" id="checklists" aria-labelledby="h-checklists" data-title="รายการตรวจสอบ">
+        <div class="eyebrow">บท 15 • ใช้ตรวจงาน</div><h1 id="h-checklists">เช็กลิสต์ก่อนส่งมอบและวันกู้จริง</h1>
+        <div class="grid"><div class="card"><h2>ก่อนประกาศว่าพร้อม</h2><ul class="checklist"><li>จดวิธีติดตั้ง OpenBot และ data map ของเครื่องจริง</li><li>รวมฐานข้อมูล keyring และ workspace ครบ</li><li>Duplicati รันหลังรีบูตและเข้าหน้า UI ได้</li><li>บัญชี Google และโฟลเดอร์ถูกต้อง</li><li>passphrase เก็บนอกเครื่องและมีผู้รับผิดชอบ</li><li>งานแรกสำเร็จและ retention ถูกต้อง</li><li>staging ถูกลบหลังงาน</li><li>กู้ไฟล์และฐานข้อมูลจาก Drive ได้</li><li>ซ้อม Direct restore จากเครื่องใหม่ได้</li><li>คู่มือและข้อมูลกู้บัญชีอยู่ที่เข้าถึงได้</li></ul></div><div class="card"><h2>เมื่อเกิดเหตุ</h2><ul class="checklist"><li>แยกเครื่องเสียออก ไม่ให้เขียน Drive ต่อ</li><li>ยืนยันว่าเข้าบัญชี Google ได้</li><li>มี passphrase Duplicati ถูกต้อง</li><li>เลือก snapshot ก่อนเกิดเหตุ</li><li>กู้ลงโฟลเดอร์แยกและตรวจ manifest</li><li>ติดตั้ง OpenBot รุ่นที่เข้ากัน</li><li>หยุด OpenBot ก่อนนำข้อมูลไปวาง</li><li>ตรวจเจ้าของไฟล์และ keyring</li><li>เปิดและทดสอบบอต แชต ไฟล์ เครื่องมือ</li><li>ตั้งงานสำรองใหม่และทดสอบรอบแรก</li></ul></div></div>
+        <h2>เอกสารที่ควรเก็บแยกจากเครื่องต้นทาง</h2><ul><li>ชื่อบัญชี Google และวิธีกู้บัญชี โดยไม่เผยรหัสในคู่มือทั่วไป</li><li>ตำแหน่งโฟลเดอร์ Drive และชื่อชุดสำรอง</li><li>passphrase ใน password manager/ซองปิดผนึก ไม่เขียนลงไฟล์ HTML นี้</li><li>data map ของเครื่องจริงที่เก็บเป็นเอกสารภายในที่มีสิทธิ์จำกัด</li><li>คู่มือเวอร์ชันปัจจุบันและผลทดสอบกู้คืนล่าสุด</li></ul>
+      </section>
+      <section class="chapter" id="sources" aria-labelledby="h-sources" data-title="ที่มาและอภิธานศัพท์">
+        <div class="eyebrow">บท 16 • อ้างอิง</div><h1 id="h-sources">แหล่งอ้างอิงและคำศัพท์</h1><p class="lead">ตรวจเอกสารทางการอีกครั้งเมื่อโปรแกรมอัปเดต เมนูและ path อาจเปลี่ยนตามรุ่น</p>
+        <ul class="references"><li><a href="https://openbot.run/guides/install-openbot-vps" rel="noopener noreferrer">OpenBot: Install on VPS และการสำรอง native/Docker</a></li><li><a href="https://docs.duplicati.com/getting-started/installation" rel="noopener noreferrer">Duplicati: Installation</a></li><li><a href="https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui" rel="noopener noreferrer">Duplicati: Set up a backup in the UI</a></li><li><a href="https://docs.duplicati.com/backup-destinations/file-synchronization-providers/googledrive-destination" rel="noopener noreferrer">Duplicati: Google Drive destination</a></li><li><a href="https://docs.duplicati.com/automation-and-integration/scripts" rel="noopener noreferrer">Duplicati: Scripts</a></li><li><a href="https://docs.duplicati.com/configuration-and-management/retention-settings" rel="noopener noreferrer">Duplicati: Retention settings</a></li><li><a href="https://docs.duplicati.com/getting-started/restoring-files" rel="noopener noreferrer">Duplicati: Restoring files</a></li><li><a href="https://docs.duplicati.com/database-and-storage/the-local-database" rel="noopener noreferrer">Duplicati: The local database</a></li></ul>
+        <div class="tablewrap"><table><thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead><tbody><tr><td>Snapshot</td><td>ภาพของข้อมูล ณ เวลาหนึ่งที่ใช้เป็นต้นทางของแบ็กอัป</td></tr><tr><td>Staging</td><td>พื้นที่พักไฟล์ชั่วคราวก่อนส่งไป Drive</td></tr><tr><td>Passphrase</td><td>วลีลับที่ใช้ถอดรหัสชุดสำรอง</td></tr><tr><td>AuthID</td><td>ตัวแทนสิทธิ์ Google OAuth ที่ Duplicati ใช้เข้าถึง Drive</td></tr><tr><td>Retention</td><td>กฎว่าเก็บเวอร์ชันเก่าไว้เท่าไร</td></tr><tr><td>SQLite online backup</td><td>วิธีทำสำเนาฐานข้อมูลระหว่างระบบยังเปิดใช้งาน โดยรักษาความสอดคล้องของธุรกรรม</td></tr><tr><td>Direct restore</td><td>กู้จากไฟล์ปลายทางโดยไม่ต้องมี Duplicati config หรือฐานข้อมูล local เดิม</td></tr></tbody></table></div>
+        <p class="subtle">เผยแพร่เป็นข้อมูลทั่วไป ไม่มีข้อมูลจริงของผู้ใช้ โครงสร้างตัวอย่างและคำสั่งต้องปรับตามเครื่องเป้าหมาย • ตรวจเนื้อหากับเอกสารต้นทางเมื่อ 2026-12-11</p>
+      </section>
+      <div class="prevnext" aria-label="เปลี่ยนบท"><a id="prev" href="#overview">← บทก่อน</a><a id="next" href="#scope">บทถัดไป →</a></div>
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+  const chapters=[...document.querySelectorAll('.chapter')], links=[...document.querySelectorAll('.nav a')], select=document.getElementById('mobile-nav');
+  chapters.forEach((c,i)=>{const o=document.createElement('option');o.value=c.id;o.textContent=String(i+1).padStart(2,'0')+' · '+c.dataset.title;select.appendChild(o)});
+  function show(id){let i=chapters.findIndex(c=>c.id===id);if(i<0)i=0;chapters.forEach((c,j)=>{c.classList.toggle('active',j===i);c.hidden=j!==i});links.forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});select.value=chapters[i].id;document.getElementById('prev').href='#'+chapters[Math.max(0,i-1)].id;document.getElementById('next').href='#'+chapters[Math.min(chapters.length-1,i+1)].id;document.getElementById('prev').style.visibility=i===0?'hidden':'visible';document.getElementById('next').style.visibility=i===chapters.length-1?'hidden':'visible';window.scrollTo({top:0,behavior:'instant'})}
+  window.addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));select.addEventListener('change',()=>{location.hash=select.value});show(decodeURIComponent(location.hash.slice(1)));
+  const theme=document.getElementById('theme');function setTheme(v){document.documentElement.dataset.theme=v;theme.textContent=v==='dark'?'☀ โหมดสว่าง':'☾ โหมดมืด';localStorage.setItem('ob-guide-theme',v)}setTheme(localStorage.getItem('ob-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  let size=Math.max(13,Math.min(24,Number(localStorage.getItem('ob-guide-font'))||16));function setSize(n){size=Math.max(13,Math.min(24,n));document.documentElement.style.setProperty('--fs',size+'px');document.getElementById('font-reset').textContent=Math.round(size/16*100)+'%';document.getElementById('font-minus').disabled=size<=13;document.getElementById('font-plus').disabled=size>=24;localStorage.setItem('ob-guide-font',String(size))}setSize(size);document.getElementById('font-minus').onclick=()=>setSize(size-1);document.getElementById('font-plus').onclick=()=>setSize(size+1);document.getElementById('font-reset').onclick=()=>setSize(16);
+})();
+</script>
+</body>
+</html>

@@ -46,7 +46,7 @@ class CatalogTests(unittest.TestCase):
     def test_required_fields_and_unique_ids_and_links(self):
         required = {"id", "title", "short_title", "href", "cover", "category", "summary", "accent", "published_at"}
         self.assertTrue(self.books)
-        self.assertEqual(len(self.books), 47)
+        self.assertEqual(len(self.books), 48)
         self.assertEqual(len({book["id"] for book in self.books}), len(self.books))
         self.assertEqual(len({book["href"] for book in self.books}), len(self.books))
         for book in self.books:
@@ -56,7 +56,7 @@ class CatalogTests(unittest.TestCase):
             self.assertRegex(book["published_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
 
     def test_every_reading_book_uses_an_approved_custom_cover(self):
-        self.assertEqual(len(self.books), 47)
+        self.assertEqual(len(self.books), 48)
         for book in self.books:
             self.assertEqual(book["cover"], f'assets/covers/custom/{book["id"]}.webp')
             self.assertEqual(Path(book["cover"]).suffix, ".webp")
@@ -82,6 +82,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_all_reading_books_use_approved_thai_titles(self):
         expected = {
+            "openbot-duplicati-gdrive-public-guide": "สำรอง OpenBot ด้วย Duplicati",
             "openbot-all-in-one-handbook": "OpenBot ฉบับสมบูรณ์",
             "ai-agent-vision-interactive-guide-th": "AI Agent Vision",
             "hermes-installation-manual": "Hermes installation manual",
@@ -132,6 +133,32 @@ class CatalogTests(unittest.TestCase):
         }
         actual = {book["id"]: book["short_title"] for book in self.books}
         self.assertEqual(actual, expected)
+
+    def test_openbot_duplicati_gdrive_guide_is_catalogued_unchanged(self):
+        matches = [book for book in self.books if book["id"] == "openbot-duplicati-gdrive-public-guide"]
+        self.assertEqual(len(matches), 1)
+        book = matches[0]
+        self.assertEqual(book["title"], "คู่มือสำรองและกู้คืน OpenBot ด้วย Duplicati + Google Drive")
+        self.assertEqual(book["short_title"], "สำรอง OpenBot ด้วย Duplicati")
+        self.assertEqual(book["href"], "OPENBOT-DUPLICATI-GDRIVE-PUBLIC-GUIDE.html")
+        self.assertEqual(book["cover"], "assets/covers/custom/openbot-duplicati-gdrive-public-guide.webp")
+        self.assertEqual(book["category"], "Disaster Recovery")
+        self.assertEqual(book["published_at"], "2026-12-11T19:22:18+07:00")
+
+        guide = ROOT / book["href"]
+        self.assertTrue(guide.is_file())
+        self.assertEqual(
+            hashlib.sha256(guide.read_bytes()).hexdigest(),
+            "4d70666ea65cf5e9201906e5359c7a7ca1b289cacc4eda20d12d6ecdf31b573f",
+        )
+        cover = ROOT / book["cover"]
+        self.assertTrue(cover.is_file())
+        with Image.open(cover) as image:
+            self.assertEqual(image.format, "WEBP")
+            self.assertEqual(image.size, (600, 900))
+            self.assertEqual(image.mode, "RGB")
+            self.assertEqual(len(image.getexif()), 0)
+            self.assertFalse(image.info.get("icc_profile"))
 
     def test_openbot_handbook_pdf_is_catalogued_with_owner_cover(self):
         matches = [book for book in self.books if book["id"] == "openbot-all-in-one-handbook"]
